@@ -14,7 +14,7 @@ import {
     Database,
     Workflow,
     Gauge,
-    Layers3,
+    Layers3,   
     Sparkles,
     CheckCircle2,
     Terminal,
