@@ -1,28 +1,46 @@
-# Vijayan S — Developer Portfolio
+# Vijayan S — Backend Developer Portfolio
 
-A modern, responsive developer portfolio built with **React.js and Vite**, featuring a professional dark navy theme with blue and purple accents. The portfolio showcases my professional experience, technical skills, and development journey.
+A modern, responsive developer portfolio built with **React.js and Vite**, featuring a professional dark navy theme with blue and purple accents.
+
+The portfolio showcases my professional journey as a Backend Developer, highlighting my 6+ years of experience in **Node.Js, Laravel, PHP, JavaScript, and backend application development**, along with my growing expertise in **Node.js and modern backend technologies**.
 
 🌐 **Live Portfolio:** [https://vijayanmoorthi.github.io/](https://vijayanmoorthi.github.io/)
 
 ## ✨ Features
 
-- **Modern UI:** Dark navy, blue, and purple visual theme.
-- **Responsive Design:** Layout optimized for desktop, tablet, and mobile devices.
-- **Introduction Section:** Professional introduction with interactive elements.
-- **Experience Timeline:** Animated experience timeline with automatic scrolling and dynamically updated experience details.
-- **Component-Based Architecture:** Separate React components and CSS files for easier maintenance and future enhancements.
+- **Modern UI:** Professional dark navy theme with blue and purple accents.
+- **Responsive Design:** Optimized for desktop, tablet, and mobile devices.
+- **Introduction Section:** Professional introduction highlighting my backend development experience.
+- **Experience Timeline:** Animated professional experience timeline with dynamically updated details.
+- **Component-Based Architecture:** Modular React components and separate CSS files for maintainability.
 - **Smooth Animations:** Interactive transitions and motion effects.
-- **Expandable Portfolio:** Structured to support additional sections such as About, Projects, Skills, and Contact.
+- **Expandable Portfolio:** Structured to accommodate projects, technical skills, experience, and contact information.
 
 ## 🛠️ Tech Stack
 
-- **Frontend:** React.js
+### Backend Technologies
+
+- **Languages:** JavaScript (ES6+), PHP 
+- **Frameworks:** Node.js, Express.js, Laravel
+- **API Development:** RESTful APIs, Authentication, Middleware
+- **Database:** MongoDB, MySQL, SQL Query Optimization
+- **Backend Concepts:** MVC Architecture, OOP, Design Patterns, Asynchronous Programming
+
+### Frontend Technologies
+
+- React.js
+- HTML5
+- CSS3
+- JavaScript
+
+### Tools & Technologies
+
 - **Build Tool:** Vite
 - **Runtime & Package Management:** Node.js and npm
-- **Styling:** CSS3
 - **Animations:** Framer Motion
 - **Icons:** Lucide React
 - **Version Control:** Git and GitHub
+- **Development Tools:** VS Code, Postman
 - **Deployment:** GitHub Pages
 
 ## 📁 Project Structure
@@ -33,24 +51,24 @@ vijayan-portfolio/
 │   └── favicon.*
 ├── src/
 │   ├── components/
-|   |   ├── About/
+│   │   ├── About/
 │   │   │   ├── About.jsx
 │   │   │   └── About.css
-|   |   ├── Experience/
+│   │   ├── Experience/
 │   │   │   ├── Experience.jsx
 │   │   │   └── Experience.css
-|   |   ├── Features/
-|   |   |   ├── Loader/
-│   │   │   |   ├── TerminalLoader.jsx
-│   │   │   |   └── TerminalLoader.css
-|   |   |   ├── Navbar/
-│   │   │   |   ├── Navbar.jsx
-│   │   │   |    └── Navbar.css
-|   |   |   ├── TalkButton/
-│   │   │   |   ├── TalkButton.jsx
-│   │   │   |   └── TalkButton.css 
-|   |   |   └── AnimatedSection.jsx
-|   |   ├── Footer/
+│   │   ├── Features/
+│   │   │   ├── Loader/
+│   │   │   │   ├── TerminalLoader.jsx
+│   │   │   │   └── TerminalLoader.css
+│   │   │   ├── Navbar/
+│   │   │   │   ├── Navbar.jsx
+│   │   │   │   └── Navbar.css
+│   │   │   ├── TalkButton/
+│   │   │   │   ├── TalkButton.jsx
+│   │   │   │   └── TalkButton.css
+│   │   │   └── AnimatedSection.jsx
+│   │   ├── Footer/
 │   │   │   ├── Footer.jsx
 │   │   │   └── Footer.css
 │   │   ├── Intro/
@@ -59,13 +77,13 @@ vijayan-portfolio/
 │   │   └── Skills/
 │   │       ├── Skills.jsx
 │   │       └── Skills.css
-|   ├── data/
-|   |   └── socialLinks.jsx
-|   ├── hooks/
-|   |   └── useActiveSection.jsx
+│   ├── data/
+│   │   └── socialLinks.jsx
+│   ├── hooks/
+│   │   └── useActiveSection.jsx
 │   ├── App.jsx
 │   ├── App.css
-|   ├── index.css
+│   ├── index.css
 │   └── main.jsx
 ├── index.html
 ├── package.json
@@ -82,7 +100,7 @@ _The structure above is illustrative; adjust the paths to match the files in you
 Install the following before running the project:
 
 - [Node.js](https://nodejs.org/)
-- npm, included with Node.js
+- npm (included with Node.js)
 - [Git](https://git-scm.com/)
 
 ### 1. Clone the repository
@@ -125,35 +143,45 @@ npm run preview
 
 ## 🌐 Deployment
 
-This portfolio is intended to be hosted using GitHub Pages.
+This portfolio is hosted using **GitHub Pages**.
 
 1. Push the latest changes to the GitHub repository.
-2. Configure the Vite `base` option for the repository if required. For a root user site named `vijayanmoorthi.github.io`, the base is typically `/`.
-3. Configure GitHub Pages to deploy the production build from the `dist` directory, using GitHub Actions or your chosen deployment workflow.
-4. Verify the deployed website after the workflow completes.
+2. Configure the Vite `base` option. For a root user site named `vijayanmoorthi.github.io`, the base is typically `/`.
+3. Configure GitHub Pages to deploy the production build from the `dist` directory using GitHub Actions or your preferred deployment workflow.
+4. Verify the deployed website after the deployment workflow completes.
 
-For more information, see the [Vite deployment guide](https://vite.dev/guide/static-deploy.html).
+For more information, refer to the [Vite deployment guide](https://vite.dev/guide/static-deploy.html).
 
 ## 👨‍💻 About Me
 
-I'm **Vijayan S**, a Full Stack PHP/Laravel Developer with experience building web applications and backend systems.
+I'm **Vijayan S**, a Backend Developer with 6+ years of experience in web application development, specializing in **Node.JS, Laravel, PHP, JavaScript, MongoDB and MySQL**.
 
-**Areas of interest:**
+I have hands-on experience designing and developing RESTful APIs, building scalable backend applications, optimizing database queries, implementing authentication and authorization, and developing maintainable application architectures.
 
-- PHP and Laravel development
-- REST API development
-- MySQL and database optimization
-- JavaScript and React
-- Application performance and maintainable architecture
+I'm also expanding my backend development expertise with **Node.js and Express.js**, focusing on asynchronous programming, scalable APIs, and modern backend architecture.
+
+### Technical Expertise
+
+- Node.js and Express.js
+- PHP and Laravel backend development
+- RESTful API development and integration
+- MongoDB, MySQL database design and query optimization
+- JavaScript and asynchronous programming
+- Authentication and authorization
+- Queues, jobs, events, and scheduling
+- Backend performance optimization
+- MVC architecture and OOP principles
+- Git and application development workflows
 
 ## 📌 Future Enhancements
 
-- About Me section
+- Detailed professional experience and responsibilities
 - Technical skills and technology stack
-- Project portfolio and case studies
+- Backend development projects and case studies
+- Node.js projects and REST API demonstrations
 - Resume download
-- Contact section and social links
-- Further accessibility and performance improvements
+- Contact section and social media links
+- Accessibility and performance improvements
 
 ## 📄 License
 
@@ -161,4 +189,4 @@ This project is a personal portfolio. Contact me before reusing any original des
 
 ---
 
-**Built with React, Vite, and a passion for development.**
+**Built with React, Vite, and a passion for backend development.**
