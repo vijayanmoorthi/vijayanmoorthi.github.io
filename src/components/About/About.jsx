@@ -52,8 +52,8 @@ const technologies = [
   "Node.js",
   "Laravel",
   "PHP",
-  "MySQL",
   "MongoDB",
+  "MySQL",
   "JavaScript",
   "React",
   "Git",
@@ -133,7 +133,7 @@ export default function About() {
             </h3>
 
             <p className="about-story-lead">
-              I'm a full-stack developer passionate about turning complex challenges into elegant, reliable, and scalable digital solutions. I enjoy going beyond the surface — understanding how things work, solving problems at their core, and building applications that deliver real value.
+              I'm a backend developer passionate about turning complex challenges into elegant, reliable, and scalable digital solutions. I enjoy going beyond the surface — understanding how things work, solving problems at their core, and building applications that deliver real value.
             </p>
 
             <p className="about-story-description">

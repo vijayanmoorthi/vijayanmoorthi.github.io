@@ -75,18 +75,6 @@ const skills = [
         code: "declare(strict_types=1);",
     },
     {
-        name: "MySQL",
-        short: "SQL",
-        category: "database",
-        subtitle: "Relational data management",
-        description:
-            "Designing relational schemas and writing efficient SQL queries using joins, indexing, aggregations, and structured data relationships.",
-        tags: ["Joins", "Indexes", "Schema", "Queries"],
-        icon: Cylinder,
-        color: "mysql",
-        code: "SELECT * FROM users;",
-    },
-    {
         name: "MongoDB",
         short: "MDB",
         category: "database",
@@ -97,6 +85,18 @@ const skills = [
         icon: Database,
         color: "mongodb",
         code: "db.users.find({});",
+    },
+    {
+        name: "MySQL",
+        short: "SQL",
+        category: "database",
+        subtitle: "Relational data management",
+        description:
+            "Designing relational schemas and writing efficient SQL queries using joins, indexing, aggregations, and structured data relationships.",
+        tags: ["Joins", "Indexes", "Schema", "Queries"],
+        icon: Cylinder,
+        color: "mysql",
+        code: "SELECT * FROM users;",
     },
     {
         name: "JavaScript",

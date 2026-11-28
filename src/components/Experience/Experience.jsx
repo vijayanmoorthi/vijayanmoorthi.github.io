@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
     motion,
     AnimatePresence,
@@ -10,11 +9,10 @@ import {
     CalendarDays,
     MapPin,
     ArrowUpRight,
-    Code2,
-    Database,
     Workflow,
+    Database,
     Gauge,
-    Layers3,   
+    Layers3,
     Sparkles,
     CheckCircle2,
     Terminal,
@@ -25,25 +23,18 @@ const experiences = [
     {
         id: "creativeeye",
         label: "CURRENT / MOST RECENT",
-        role: "Senior Software Developer",
+        role: "Mid-Level Software Developer",
         company: "Creativeeye Software Technologies Pvt Ltd",
         period: "Dec 2025 — Present",
         location: "Chennai / Remote",
         summary:
             "Developing secure, backend services, and high-performance transaction processing workflows.",
         overview:
-            "Developed merchant onboarding solutions with PAN and Aadhaar verification, secure encryption-based data vaults, and bank account validation. Built and optimized a reconciliation engine to compare RUGR, NPCI, and bank reports, detect transaction discrepancies, and streamline investigation workflows while improving data security, accuracy, and processing efficiency.",
-        technologies: [
-            "Laravel",
-            "PHP",
-            "MySQL",
-            "JavaScript",
-            "Git",
-        ],
+            "Developed merchant onboarding solutions with PAN and Aadhaar verification, bank account validation, and secure data storage using encryption techniques. Designed and optimized a transaction reconciliation engine to process and compare reports, identify transaction discrepancies, and streamline investigation workflows. Improved data security, reconciliation accuracy, and processing efficiency through backend workflow optimization.",
         highlights: [
-            "Implemented PAN and Aadhaar document verification using OCR technology and IDfy APIs, along with penny-drop verification to validate merchant bank account details and improve onboarding accuracy.",
-            "eveloped a secure vault mechanism to store sensitive merchant information, including PAN, Aadhaar, and bank account details, using custom encryption and OpenSSL encryption/decryption methods to enhance data security and support UIDAI standards.",
-            "Developed and optimized a reconciliation engine to process and compare transaction data from three source files, identify discrepancies, and notify users for further action. Improved reconciliation accuracy and processing efficiency through workflow and performance optimization.",
+            "Implemented PAN and Aadhaar document verification using OCR technology and IDfy APIs. Integrated penny-drop verification to validate merchant bank account details and improve onboarding accuracy.",
+            "Developed a secure data vault to store sensitive merchant information, including PAN, Aadhaar, and bank account details, using custom encryption techniques and OpenSSL encryption and decryption methods to strengthen data security and support UIDAI standards.",
+            "Developed and optimized a transaction reconciliation engine to process and compare data from three source files, identify discrepancies, and generate notifications for further investigation. Improved reconciliation accuracy and processing efficiency through workflow optimization and backend performance improvements.",
         ],
         focus: "Backend Engineering · Data Security · Reconciliation Systems",
         color: "purple",
@@ -59,7 +50,6 @@ const experiences = [
             "Developed SaaS design tools and optimized document generation workflows.",
         overview:
             "Spearheaded a Canva-like SaaS design editor for customizable templates, image replacement, and text editing. Implemented PDF and PNG export pipelines using wkhtmltopdf and Puppeteer, reducing generation time by 40%. Improved responsive layouts and design workflows, enhancing usability and increasing user adoption by 25%.",
-        technologies: ["PHP", "SQL", "JavaScript", "Git"],
         highlights: [
             "Spearheaded the development of a Canva-like SaaS design editor, enabling users to customize templates, replace images, edit text, and generate personalized designs through an intuitive interface.",
             "Implemented PDF and PNG export pipelines using wkhtmltopdf and Puppeteer, optimizing rendering workflows and reducing document generation time by 40%.",
@@ -79,7 +69,6 @@ const experiences = [
             "Developed financial platforms, integrated payment systems, and mentored developers.",
         overview:
             "Led development of CRM, LMS, and financial platforms, building scalable modules and multi-currency wallets supporting fiat and cryptocurrency. Integrated payment gateways, SMS services, and MT5 Trading APIs for secure transactions and automated notifications. Mentored junior developers, conducted code reviews, and promoted coding best practices to improve team productivity.",
-        technologies: ["PHP", "SQL", "JavaScript", "Git"],
         highlights: [
             "Led the development and maintenance of CRM, LMS, and financial web platforms, building scalable application modules and wallet systems supporting multi-currency transactions, including fiat and cryptocurrency.",
             "Integrated payment gateways, SMS gateways, and MT5 Trading APIs to enable secure payment processing, real-time trading operations, and automated notifications across financial applications.",
@@ -99,7 +88,6 @@ const experiences = [
             "Built scalable Laravel websites, custom CMS solutions, and RESTful APIs.",
         overview:
             "Developed and deployed dynamic websites and custom CMS solutions using PHP and Laravel. Collaborated with UI/UX teams to create responsive layouts and improve usability across devices. Designed and integrated RESTful APIs, enabling seamless communication between internal applications and external systems while improving interoperability and maintainability.",
-        technologies: ["PHP", "SQL", "JavaScript", "Git"],
         highlights: [
             "Developed and deployed dynamic websites and custom CMS solutions using PHP and Laravel, delivering scalable, maintainable, and business-focused web applications.",
             "Collaborated with UI/UX teams to implement responsive layouts and improve application usability, ensuring a consistent user experience across devices and enhancing client satisfaction.",
@@ -160,6 +148,8 @@ const stagger = {
 export default function Experience() {
     const [activeId, setActiveId] = useState(experiences[0].id);
     const reduceMotion = useReducedMotion();
+    const timelineRef = useRef(null);
+
     const activeExperience =
         experiences.find((item) => item.id === activeId) ??
         experiences[0];
@@ -174,12 +164,35 @@ export default function Experience() {
 
     const selectExperience = (id) => setActiveId(id);
 
+    // Auto-scroll active card into view horizontally
+    useEffect(() => {
+        const container = timelineRef.current;
+        if (!container) return;
+
+        const activeEl = container.querySelector(
+            `[data-experience-id="${activeId}"]`
+        );
+        if (!activeEl) return;
+
+        const elLeft = activeEl.offsetLeft;
+        const elWidth = activeEl.offsetWidth;
+        const viewLeft = container.scrollLeft;
+        const viewWidth = container.clientWidth;
+
+        const isLeftVisible = elLeft >= viewLeft;
+        const isRightVisible = elLeft + elWidth <= viewLeft + viewWidth;
+
+        if (!isLeftVisible || !isRightVisible) {
+            container.scrollTo({
+                left: elLeft - 8,
+                behavior: reduceMotion ? "auto" : "smooth",
+            });
+        }
+    }, [activeId, reduceMotion]);
+
     return (
         <section id="experience" className="experience-section">
-            <div
-                className="experience-background-glow"
-                aria-hidden="true"
-            />
+            <div className="experience-background-glow" aria-hidden="true" />
 
             <div className="experience-container">
                 {/* Section introduction */}
@@ -188,10 +201,7 @@ export default function Experience() {
                     {...motionProps}
                     variants={stagger}
                 >
-                    <motion.div
-                        className="experience-eyebrow"
-                        variants={reveal}
-                    >
+                    <motion.div className="experience-eyebrow" variants={reveal}>
                         <span className="experience-eyebrow-line" />
                         MY PROFESSIONAL JOURNEY
                     </motion.div>
@@ -206,14 +216,20 @@ export default function Experience() {
                     </motion.p>
                 </motion.div>
 
-                {/* Timeline + selected chapter */}
+                {/* Horizontal timeline + selected chapter */}
                 <div className="experience-main-grid">
                     <motion.div
+                        ref={timelineRef}
                         className="experience-timeline"
                         {...motionProps}
                         variants={stagger}
                         aria-label="Scrollable professional experience timeline"
                     >
+                        {/* Horizontal progress line */}
+                        <div className="experience-timeline-line" aria-hidden="true">
+                            <div className="experience-timeline-progress" />
+                        </div>
+
                         {experiences.map((item, index) => {
                             const selected = item.id === activeId;
                             const displayIndex = index;
@@ -226,8 +242,7 @@ export default function Experience() {
                                     variants={reveal}
                                 >
                                     <span
-                                        className={`experience-timeline-node ${selected ? "is-active" : ""
-                                            }`}
+                                        className={`experience-timeline-node ${selected ? "is-active" : ""}`}
                                         aria-hidden="true"
                                     >
                                         {selected && (
@@ -245,7 +260,6 @@ export default function Experience() {
                                             <span className="experience-chapter-label">
                                                 {item.label}
                                             </span>
-
                                             <span className="experience-chapter-index">
                                                 {String(displayIndex + 1).padStart(2, "0")}
                                             </span>
@@ -262,7 +276,6 @@ export default function Experience() {
                                                 <CalendarDays size={14} />
                                                 {item.period}
                                             </span>
-
                                             <span>
                                                 <MapPin size={14} />
                                                 {item.location}
@@ -279,7 +292,6 @@ export default function Experience() {
                                             </motion.span>
                                         </div>
                                     </button>
-
                                 </motion.article>
                             );
                         })}
@@ -311,12 +323,11 @@ export default function Experience() {
                             <motion.div
                                 key={activeExperience.id}
                                 className="experience-detail-content"
-                                initial={
-                                    reduceMotion ? false : { opacity: 0, y: 12 }
-                                }
+                                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, y: -8 }}
                                 transition={{ duration: reduceMotion ? 0 : 0.22 }}
+                                style={{ minHeight: '320px' }} // Prevents empty panel state during transitions
                             >
                                 <div className="experience-detail-label">
                                     {activeExperience.label}
@@ -348,33 +359,10 @@ export default function Experience() {
                                     ))}
                                 </ul>
 
-                                {/* <div className="experience-detail-divider" /> */}
-
-                                {/* <div className="experience-responsibilities-title">
-                                    <Code2 size={16} />
-                                    TECHNOLOGIES
-                                </div>
-
-                                <div className="experience-technologies">
-                                    {activeExperience.technologies.map((technology) => (
-                                        <span key={technology}>{technology}</span>
-                                    ))}
-                                </div> */}
+                                {/* Technologies section removed as per original code. 
+                                    Uncomment if you want to display them. */}
                             </motion.div>
                         </AnimatePresence>
-
-                        {/* <div className="experience-panel-footer">
-                            <span className="experience-footer-mark">
-                                <Code2 size={17} />
-                            </span>
-
-                            <span>
-                                <strong>Engineering mindset</strong>
-                                <small>Build with purpose. Improve continuously.</small>
-                            </span>
-
-                            <ArrowUpRight size={18} />
-                        </div> */}
                     </motion.div>
                 </div>
 

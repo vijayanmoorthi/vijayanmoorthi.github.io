@@ -33,17 +33,39 @@ vijayan-portfolio/
 │   └── favicon.*
 ├── src/
 │   ├── components/
+|   |   ├── About/
+│   │   │   ├── About.jsx
+│   │   │   └── About.css
+|   |   ├── Experience/
+│   │   │   ├── Experience.jsx
+│   │   │   └── Experience.css
+|   |   ├── Features/
+|   |   |   ├── Loader/
+│   │   │   |   ├── TerminalLoader.jsx
+│   │   │   |   └── TerminalLoader.css
+|   |   |   ├── Navbar/
+│   │   │   |   ├── Navbar.jsx
+│   │   │   |    └── Navbar.css
+|   |   |   ├── TalkButton/
+│   │   │   |   ├── TalkButton.jsx
+│   │   │   |   └── TalkButton.css 
+|   |   |   └── AnimatedSection.jsx
+|   |   ├── Footer/
+│   │   │   ├── Footer.jsx
+│   │   │   └── Footer.css
 │   │   ├── Intro/
 │   │   │   ├── Intro.jsx
 │   │   │   └── Intro.css
-│   │   ├── Experience/
-│   │   │   ├── Experience.jsx
-│   │   │   └── Experience.css
-│   │   └── Navbar/
-│   │       ├── Navbar.jsx
-│   │       └── Navbar.css
+│   │   └── Skills/
+│   │       ├── Skills.jsx
+│   │       └── Skills.css
+|   ├── data/
+|   |   └── socialLinks.jsx
+|   ├── hooks/
+|   |   └── useActiveSection.jsx
 │   ├── App.jsx
 │   ├── App.css
+|   ├── index.css
 │   └── main.jsx
 ├── index.html
 ├── package.json
